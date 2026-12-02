@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Casa de la Madera | Carpintería en Madera a Medida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wood-dark: #2c1e16;
+      --wood: #6b4226;
+      --wood-light: #8c5a34;
+      --gold: #c89653;
+      --gold-hover: #dfa962;
+      --cream: #f7f4ef;
+      --white: #ffffff;
+      --dark: #161412;
+      --text: #2b2623;
+      --muted: #6e655e;
+      --border: #e5ded5;
+      --ok: #16a34a;
+      --warn: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ================= BARRA SUPERIOR (TOPBAR) ================= */
+    .topbar {
+      background: var(--wood-dark);
+      color: #e7ddd3;
+      font-size: 12px;
+      padding: 8px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .topbar a { color: #e7ddd3; text-decoration: none; }
+    .topbar a:hover { color: var(--gold); }
+    .staff-trigger {
+      background: rgba(200, 150, 83, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .staff-trigger:hover { background: var(--gold); color: var(--wood-dark); }
+
+    /* ================= HEADER PRINCIPAL ================= */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--wood-dark), var(--wood-light));
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .logo-text strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: 0.8px;
+      color: var(--wood-dark);
+      line-height: 1.1;
+    }
+    .logo-text span {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--wood-light);
+      font-weight: 600;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-menu > li { position: relative; }
+    .nav-menu a {
+      display: block;
+      padding: 9px 14px;
+      color: var(--wood-dark);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-menu a:hover { color: var(--wood-light); background: var(--cream); }
+    .nav-cta {
+      background: var(--wood) !important;
+      color: #fff !important;
+    }
+    .nav-cta:hover { background: var(--wood-dark) !important; }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 230px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      list-style: none;
+      display: none;
+      padding: 6px 0;
+    }
+    .nav-menu li:hover .dropdown { display: block; }
+    .dropdown a {
+      text-transform: none;
+      font-weight: 500;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 0;
+    }
+
+    /* ================= HERO BANNER ================= */
+    .hero {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 72px 20px;
+      background:
+        linear-gradient(rgba(22, 16, 12, 0.65), rgba(22, 16, 12, 0.72)),
+        url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      background-color: var(--wood-dark);
+    }
+    .hero-inner { max-width: 820px; }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 6px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #e9e2da;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-gold { background: var(--gold); color: var(--wood-dark); border-color: var(--gold); }
+    .btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+    .btn-outline-white { background: transparent; color: #fff; border-color: #fff; }
+    .btn-outline-white:hover { background: #fff; color: var(--wood-dark); }
+    .btn-wood { background: var(--wood); color: #fff; border-color: var(--wood); }
+    .btn-wood:hover { background: var(--wood-dark); border-color: var(--wood-dark); }
+
+    /* ================= SECCIONES GENERALES ================= */
+    .section-pad { padding: 72px 24px; }
+    .bg-cream { background: var(--cream); }
+    .bg-dark { background: var(--dark); color: #f5f1ec; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .sec-head .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--wood-light);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .bg-dark .sec-head .eyebrow { color: var(--gold); }
+    .sec-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3.5vw, 38px);
+      color: var(--wood-dark);
+      margin-bottom: 10px;
+    }
+    .bg-dark .sec-head h2 { color: #fff; }
+    .sec-head p { color: var(--muted); font-size: 14px; }
+    .bg-dark .sec-head p { color: #bfb6ad; }
+    .divider {
+      width: 64px;
+      height: 3px;
+      background: var(--gold);
+      margin: 14px auto 0;
+    }
+
+    /* ================= NUESTRA EMPRESA ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-img {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(44, 30, 22, 0.16);
+      min-height: 360px;
+      background: var(--wood-dark);
+    }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 360px; }
+    .about-badge {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: var(--wood-dark);
+      color: #fff;
+      padding: 14px 20px;
+      border-left: 4px solid var(--gold);
+    }
+    .about-badge strong { font-size: 24px; color: var(--gold); display: block; line-height: 1; }
+    .about-badge span { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: var(--wood-dark);
+      margin: 8px 0 16px;
+    }
+    .about-text p { color: var(--muted); font-size: 14.5px; margin-bottom: 16px; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 24px 0 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: 24px; color: var(--wood); }
+    .stat span { font-size: 12px; color: var(--muted); }
+
+    /* ================= PROYECTOS RESIDENCIALES ================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .srv-card {
+      position: relative;
+      height: 310px;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--wood-dark);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+    }
+    .srv-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .srv-card:hover img { transform: scale(1.08); }
+    .srv-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 14, 10, 0.9) 10%, rgba(20, 14, 10, 0.2) 65%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      color: #fff;
+    }
+    .srv-overlay span {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .srv-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin: 4px 0 12px;
+    }
+    .srv-link {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ================= CATÁLOGO DINÁMICO NEON ================= */
+    .filters {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .chip {
+      background: var(--white);
+      color: var(--wood-dark);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+    .chip:hover { border-color: var(--wood); }
+    .chip.active { background: var(--wood); color: #fff; border-color: var(--wood); }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .prod-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .prod-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(44, 30, 22, 0.12);
+    }
+    .prod-photo {
+      height: 195px;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--wood-dark);
+      position: relative;
+    }
+    .prod-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(22, 16, 12, 0.85);
+      color: var(--gold);
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 3px;
+    }
+    .prod-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .prod-body h3 {
+      font-size: 17px;
+      color: var(--wood-dark);
+      margin-bottom: 6px;
+    }
+    .prod-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .prod-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+    }
+    .prod-price { font-size: 20px; font-weight: 800; color: var(--wood); }
+
+    /* ================= PROYECTOS CORPORATIVOS ================= */
+    .corp-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .corp-item {
+      border: 1px solid rgba(200, 150, 83, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 26px 20px;
+      text-align: center;
+      border-radius: 6px;
+    }
+    .corp-item strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .corp-item span { font-size: 12px; color: #c7beb5; }
+
+    /* ================= FORMULARIO DE COTIZACIÓN Y SEGUIMIENTO ================= */
+    .quote-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--wood);
+      border-radius: 6px;
+      padding: 32px;
+      box-shadow: 0 18px 40px rgba(44, 30, 22, 0.08);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 820px) { .grid-2, .form-row { grid-template-columns: 1fr; } }
+
+    .form-subtitle {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--wood);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--wood-dark);
+      margin: 12px 0 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d6cec4;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--wood); }
+
+    .summary-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .summary-box strong { font-size: 24px; color: var(--wood-dark); }
+
+    .confirm-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-size: 13.5px;
+      display: none;
+    }
+    .msg { margin-top: 10px; font-size: 13px; color: var(--wood); font-weight: 600; min-height: 18px; }
+    .msg.err { color: var(--warn); }
+
+    /* TABLAS */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      background: var(--cream);
+      color: var(--wood-dark);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fee2e2; color: #991b1b; }
+    .badge.gold { background: #fef3c7; color: #92400e; }
+
+    /* ================= FOOTER CORPORATIVO ================= */
+    footer {
+      background: #14110f;
+      color: #c8bfb6;
+      padding: 56px 24px 24px;
+      font-size: 13.5px;
+    }
+    .footer-grid {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      display: grid;
+      grid-template-columns: 1.3fr 1.2fr 1fr;
+      gap: 36px;
+    }
+    @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr; } }
+    footer h4 {
+      color: var(--gold);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 14px;
+    }
+    footer p { margin-bottom: 8px; line-height: 1.7; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 8px; }
+    footer a { color: #c8bfb6; text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid #2b2420;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: #8c8279;
+    }
+
+    /* ================= BOTÓN FLOTANTE WHATSAPP ================= */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.04); }
+
+    /* ================= VISTAS INTERNAS (LOGIN Y ADMIN) ================= */
+    #login-view, #admin-view { display: none; }
+    #login-view {
+      min-height: 100vh;
+      background: var(--dark);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      background: #1d1a18;
+      border: 1px solid #352e29;
+      border-top: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 36px;
+      width: 100%;
+      max-width: 390px;
+      color: #fff;
+    }
+    .login-card label { color: #d6ccc2; }
+    .login-card input { background: #12100e; border-color: #3a322c; color: #fff; }
+    .hint {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 6px;
+      background: #141210;
+      border: 1px dashed #3a322c;
+      font-size: 12px;
+      color: #b5aba2;
+    }
+
+    /* Panel Interno */
+    #admin-view { min-height: 100vh; background: var(--cream); }
+    .admin-header {
+      background: var(--wood-dark);
+      color: #fff;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .admin-tabs {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: var(--cream);
+      color: var(--wood-dark);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .tab-btn.active { background: var(--wood); color: #fff; border-color: var(--wood); }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    .admin-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .admin-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--wood-dark);
+      margin-bottom: 16px;
+    }
+    .grid-admin { display: grid; grid-template-columns: 1fr 2fr; gap: 22px; }
+    @media (max-width: 860px) { .grid-admin { grid-template-columns: 1fr; } }
+    .mini {
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--wood-dark);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .mini.gold { background: var(--gold); color: var(--wood-dark); border-color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 1: SITIO WEB CORPORATIVO PARA EL CLIENTE            -->
+  <!-- ========================================================= -->
+  <div id="public-view">
+    <!-- Barra superior de contacto -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span>📞 987 654 321 | 991 122 334</span>
+        <span>✉️ ventas@lacasadelamadera.pe</span>
+        <span>📍 Lima, Perú</span>
+      </div>
+      <div class="topbar-right">
+        <a href="#sec-seguimiento">Consultar Pedido</a>
+        <button class="staff-trigger" onclick="mostrarLogin()">Acceso Personal</button>
+      </div>
+    </div>
+
+    <!-- Navegación principal -->
+    <header class="main-header">
+      <a class="logo" href="#inicio">
+        <div class="logo-mark">CM</div>
+        <div class="logo-text">
+          <strong>LA CASA DE LA MADERA</strong>
+          <span>Carpintería en Madera</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li>
+          <a href="#servicios">Servicios ▾</a>
+          <ul class="dropdown">
+            <li><a href="#catalogo" onclick="irACategoria('Puertas')">Puertas de madera</a></li>
+            <li><a href="#catalogo" onclick="irACategoria('Closets')">Closets empotrados</a></li>
+            <li><a href="#catalogo" onclick="irACategoria('Mesas')">Mesas de comedor y centro</a></li>
+            <li><a href="#catalogo" onclick="irACategoria('Sillas')">Sillas en madera sólida</a></li>
+            <li><a href="#catalogo" onclick="irACategoria('Cocinas')">Reposteros y cocinas</a></li>
+            <li><a href="#catalogo" onclick="irACategoria('Todas')">Ver catálogo completo</a></li>
+          </ul>
+        </li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#sec-seguimiento">Seguimiento</a></li>
+        <li><a href="#sec-cotizar" class="nav-cta">Cotizar Ahora</a></li>
+      </ul>
+    </header>
+
+    <!-- Hero Principal -->
+    <section id="inicio" class="hero">
+      <div class="hero-inner">
+        <span class="hero-kicker">¡Bienvenidos a La Casa de la Madera! · Fabricación a Diseño</span>
+        <h1>Carpintería Fina en Madera para tu Hogar y Empresa</h1>
+        <p>Diseñamos y fabricamos puertas, closets, mesas, cocinas y mobiliario a medida con maderas selectas (cedro, tornillo y melamina de alta densidad) y acabados duraderos.</p>
+        <div class="hero-btns">
+          <a href="#sec-cotizar" class="btn btn-gold">Solicitar Cotización</a>
+          <a href="#catalogo" class="btn btn-outline-white">Explorar Catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nuestra Empresa -->
+    <section id="nosotros" class="section-pad">
+      <div class="container about-grid">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&q=80" alt="Taller de carpintería en madera">
+          <div class="about-badge">
+            <strong>100%</strong>
+            <span>Fabricación a Medida</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="eyebrow" style="color:var(--wood-light); font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Nuestra Empresa</span>
+          <h2>Especialistas en madera, diseño y acabados de precisión</h2>
+          <p>En <strong>La Casa de la Madera</strong> combinamos la carpintería artesanal con gestión digital en tiempo real. Cada pedido se cotiza según tus medidas exactas, se fabrica con madera seleccionada de proveedores certificados y cuenta con seguimiento desde el taller hasta la entrega en tu domicilio.</p>
+          <p>Trabajamos proyectos residenciales, remodelaciones y mantenimiento general con garantía en estructura y acabado.</p>
+          <div class="stats-row">
+            <div class="stat"><strong>Cedro & Tornillo</strong><span>Maderas selectas</span></div>
+            <div class="stat"><strong>A Medida</strong><span>Diseño personalizado</span></div>
+            <div class="stat"><strong>Lima</strong><span>Entrega e instalación</span></div>
+          </div>
+          <a href="#sec-cotizar" class="btn btn-wood">Cotizar mi Proyecto</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos Residenciales / Servicios destacados -->
+    <section id="servicios" class="section-pad bg-cream">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Especialidades</span>
+          <h2>Proyectos Residenciales</h2>
+          <p>Selecciona la línea de trabajo que necesitas para filtrar nuestro catálogo y cotizar al instante.</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="services-grid">
+          <div class="srv-card" onclick="irACategoria('Puertas')">
+            <img src="https://images.unsplash.com/photo-1506377295352-e3154d43ea9e?auto=format&fit=crop&w=800&q=80" alt="Fabricación de puertas">
+            <div class="srv-overlay">
+              <span>Fabricación</span>
+              <h3>Puertas de Madera</h3>
+              <div class="srv-link">Conoce más →</div>
+            </div>
+          </div>
+
+          <div class="srv-card" onclick="irACategoria('Closets')">
+            <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80" alt="Closets y mueblería">
+            <div class="srv-overlay">
+              <span>Mueblería a Diseño</span>
+              <h3>Closets y Vestidores</h3>
+              <div class="srv-link">Conoce más →</div>
+            </div>
+          </div>
+
+          <div class="srv-card" onclick="irACategoria('Mesas')">
+            <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80" alt="Mesas y comedores">
+            <div class="srv-overlay">
+              <span>Comedores & Salas</span>
+              <h3>Mesas y Sillas</h3>
+              <div class="srv-link">Conoce más →</div>
+            </div>
+          </div>
+
+          <div class="srv-card" onclick="irACategoria('Cocinas')">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80" alt="Cocinas y reposteros">
+            <div class="srv-overlay">
+              <span>Remodelación</span>
+              <h3>Cocinas y Reposteros</h3>
+              <div class="srv-link">Conoce más →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo en Vivo desde Neon PostgreSQL -->
+    <section id="catalogo" class="section-pad">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Catálogo en Vivo</span>
+          <h2>Nuestros Muebles y Servicios</h2>
+          <p>Precios base referenciales cargados directamente desde nuestra base de datos. Elige uno para llenar tu cotización.</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="filters" id="cat-filters"></div>
+        <div class="catalog-grid" id="public-catalog"></div>
+      </div>
+    </section>
+
+    <!-- Proyectos Corporativos -->
+    <section class="section-pad bg-dark">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Calidad Garantizada</span>
+          <h2>Proyectos Corporativos & Comerciales</h2>
+          <p>Atendemos oficinas, locales comerciales, restaurantes y residencias con facturación electrónica (Boleta o Factura).</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="corp-strip">
+          <div class="corp-item">
+            <strong>LOCALES COMERCIALES</strong>
+            <span>Mostradores, estantería y revestimientos en madera</span>
+          </div>
+          <div class="corp-item">
+            <strong>OFICINAS A MEDIDA</strong>
+            <span>Escritorios gerenciales, mesas de directorio y archiveros</span>
+          </div>
+          <div class="corp-item">
+            <strong>RESIDENCIAS</strong>
+            <span>Puertas principales en cedro, escaleras y cocinas integrales</span>
+          </div>
+          <div class="corp-item">
+            <strong>MANTENIMIENTO</strong>
+            <span>Restauración, laqueado y reparación de mobiliario</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de Cotización -->
+    <section id="sec-cotizar" class="section-pad bg-cream">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Atención Inmediata</span>
+          <h2>Solicita tu Cotización en Línea</h2>
+          <p>Ingresa tus datos y medidas. Tu solicitud queda registrada al instante en nuestro sistema para iniciar tu diseño.</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="quote-box">
+          <form id="form-public-solicitud">
+            <div class="grid-2">
+              <div>
+                <h3 class="form-subtitle">1. Tus Datos de Contacto</h3>
+                <label>Nombres y Apellidos *</label>
+                <input id="pub-nombres" placeholder="Ej: Ana Rojas Pérez" required />
+                <div class="form-row">
+                  <div>
+                    <label>DNI (8 dígitos) *</label>
+                    <input id="pub-dni" maxlength="8" pattern="\d{8}" placeholder="71234567" required />
+                  </div>
+                  <div>
+                    <label>RUC (opcional para Factura)</label>
+                    <input id="pub-ruc" maxlength="11" placeholder="20..." />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div>
+                    <label>Celular / WhatsApp *</label>
+                    <input id="pub-celular" placeholder="999 888 777" required />
+                  </div>
+                  <div>
+                    <label>Correo electrónico</label>
+                    <input id="pub-correo" type="email" placeholder="correo@gmail.com" />
+                  </div>
+                </div>
+                <label>Dirección de entrega / instalación *</label>
+                <input id="pub-direccion" placeholder="Av. / Jr. / Distrito en Lima" required />
+              </div>
+
+              <div>
+                <h3 class="form-subtitle">2. Detalle del Mueble o Servicio</h3>
+                <label>Producto / Servicio *</label>
+                <select id="pub-producto" required></select>
+
+                <div class="form-row">
+                  <div>
+                    <label>Medidas aproximadas *</label>
+                    <input id="pub-medidas" placeholder="Ej: 2.10 x 0.90 m" required />
+                  </div>
+                  <div>
+                    <label>Cantidad *</label>
+                    <input id="pub-cantidad" type="number" min="1" value="1" required />
+                  </div>
+                </div>
+
+                <div class="summary-box">
+                  <div>
+                    <div style="font-size:12px; font-weight:700; color:var(--wood-dark); text-transform:uppercase;">Inversión estimada</div>
+                    <div style="font-size:11.5px; color:var(--muted);">Sujeto a confirmación técnica de diseño</div>
+                  </div>
+                  <strong id="pub-total-preview">S/ 0.00</strong>
+                </div>
+
+                <button class="btn btn-wood" style="width:100%; margin-top:18px;" type="submit">Enviar Solicitud de Cotización</button>
+                <div class="msg err" id="pub-error"></div>
+                <div class="confirm-box" id="pub-confirm"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consulta de estado por DNI -->
+    <section id="sec-seguimiento" class="section-pad">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Seguimiento en Vivo</span>
+          <h2>Consulta el Estado de tu Pedido</h2>
+          <p>Ingresa tu DNI para ver si tu cotización ya fue aprobada, está en fabricación o lista para entrega.</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="quote-box" style="max-width:860px; margin:0 auto;">
+          <form id="form-seguimiento" style="display:flex; gap:12px; flex-wrap:wrap;">
+            <input id="seg-dni" maxlength="8" placeholder="Ingresa tu DNI de 8 dígitos (Ej: 45678912)" style="flex:1; min-width:220px;" required />
+            <button class="btn btn-gold" type="submit">Consultar Estado</button>
+          </form>
+          <div class="msg err" id="seg-error"></div>
+          <div id="seg-result" style="margin-top:20px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Corporativo -->
+    <footer id="contacto">
+      <div class="footer-grid">
+        <div>
+          <h4>La Casa de la Madera</h4>
+          <p>Somos una carpintería especializada en fabricación de muebles de madera a diseño, puertas principales, closets, cocinas y mantenimiento general para proyectos residenciales y corporativos.</p>
+        </div>
+        <div>
+          <h4>Datos de Contacto</h4>
+          <p><strong>Teléfono:</strong> 987 654 321 | 991 122 334</p>
+          <p><strong>Correo:</strong> ventas@lacasadelamadera.pe</p>
+          <p><strong>Razón Social:</strong> La Casa de la Madera S.A.C.</p>
+          <p><strong>R.U.C.:</strong> 20601234567</p>
+          <p><strong>Ubicación:</strong> La Victoria, Lima - Perú</p>
+        </div>
+        <div>
+          <h4>Accesos Rápidos</h4>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Proyectos Residenciales</a></li>
+            <li><a href="#catalogo">Catálogo de Muebles</a></li>
+            <li><a href="#sec-cotizar">Solicitar Cotización</a></li>
+            <li><a href="#sec-seguimiento">Seguimiento de Pedido</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright © 2026 La Casa de la Madera · Conectado a PostgreSQL (Neon)</span>
+        <span>Sistema de Gestión de Carpintería</span>
+      </div>
+    </footer>
+
+    <!-- Burbuja flotante WhatsApp -->
+    <a class="wa-float" href="https://wa.me/51987654321?text=Hola%20La%20Casa%20de%20la%20Madera%2C%20quisiera%20cotizar%20un%20mueble%20a%20medida" target="_blank" rel="noopener">
+      💬 Hola, ¿podemos ayudarte?
+    </a>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 2: LOGIN PERSONAL (T_Empleado)                      -->
+  <!-- ========================================================= -->
+  <section id="login-view">
+    <form class="login-card" id="login-form">
+      <h1 style="font-family:'Playfair Display',serif; color:var(--gold); font-size:26px; margin-bottom:6px;">Acceso Personal</h1>
+      <p style="color:#b5aba2; font-size:13px; margin-bottom:20px;">Panel de administración · La Casa de la Madera</p>
+      <label>Usuario</label>
+      <input id="login-user" type="text" value="admin" required />
+      <label>Contraseña</label>
+      <input id="login-pass" type="password" value="admin123" required />
+      <button class="btn btn-gold" style="width:100%; margin-top:18px;" type="submit">Iniciar Sesión</button>
+      <button class="btn btn-outline-white" style="width:100%; margin-top:10px; font-size:12px;" type="button" onclick="mostrarPublico()">← Volver a la Web Pública</button>
+      <div class="msg err" id="login-msg"></div>
+      <div class="hint">
+        Cuentas activas en <b>T_Empleado</b>:<br>
+        • Administrador: <code>admin</code> / <code>admin123</code><br>
+        • Vendedor: <code>cmendoza</code> / <code>1234</code>
+      </div>
+    </form>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VISTA 3: PANEL INTERNO DE GESTIÓN                         -->
+  <!-- ========================================================= -->
+  <div id="admin-view">
+    <div class="admin-header">
+      <div>
+        <strong style="color:var(--gold); letter-spacing:1px;">PANEL INTERNO · LA CASA DE LA MADERA</strong>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; font-size:13px;">
+        <span id="user-label"></span>
+        <button class="mini" onclick="mostrarPublico()">Ver Web Cliente</button>
+        <button class="mini gold" onclick="cerrarSesion()">Cerrar Sesión</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="abrirTab('cotizaciones', this)">Cotizaciones Web</button>
+      <button class="tab-btn" onclick="abrirTab('ordenes', this)">Órdenes de Venta</button>
+      <button class="tab-btn" onclick="abrirTab('clientes', this)">Clientes</button>
+      <button class="tab-btn" onclick="abrirTab('catalogo', this)">Catálogo</button>
+      <button class="tab-btn" onclick="abrirTab('stock', this)">Stock de Madera</button>
+    </div>
+
+    <div class="container" style="padding:28px 20px 60px;">
+      <!-- COTIZACIONES -->
+      <section id="tab-cotizaciones" class="admin-section active">
+        <div class="admin-card">
+          <h2>Cotizaciones Recibidas de Clientes</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Cliente</th><th>Celular</th><th>Mueble</th><th>Medidas</th><th>Cant.</th><th>Estimado</th><th>Acción</th></tr>
+              </thead>
+              <tbody id="tbody-cotizaciones"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÓRDENES -->
+      <section id="tab-ordenes" class="admin-section">
+        <div class="admin-card">
+          <h2>Órdenes de Venta (T_Orden_Venta + T_Dia / T_Mes / T_Año)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Cliente</th><th>Mueble</th><th>Fecha</th><th>Total</th><th>Comprobante</th><th>Pago</th><th>Estado</th></tr>
+              </thead>
+              <tbody id="tbody-ordenes"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENTES -->
+      <section id="tab-clientes" class="admin-section">
+        <div class="admin-card">
+          <h2>Clientes Registrados (T_Cliente)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Nombres</th><th>DNI</th><th>RUC</th><th>Celular</th><th>Dirección</th></tr>
+              </thead>
+              <tbody id="tbody-clientes"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATÁLOGO ADMIN -->
+      <section id="tab-catalogo" class="admin-section">
+        <div class="grid-admin">
+          <div class="admin-card">
+            <h2>Nuevo Producto</h2>
+            <form id="form-producto">
+              <label>Categoría</label>
+              <select id="prod-cat" required></select>
+              <label>Nombre del mueble</label>
+              <input id="prod-nombre" required />
+              <label>Tipo de servicio</label>
+              <select id="prod-servicio">
+                <option value="A Medida">A Medida</option>
+                <option value="Reparación">Reparación</option>
+              </select>
+              <label>Medidas base</label>
+              <input id="prod-medidas" placeholder="Ej: 1.80 x 0.90 m" />
+              <label>Precio base (S/)</label>
+              <input id="prod-precio" type="number" step="0.01" required />
+              <button class="btn btn-wood" style="width:100%; margin-top:16px;" type="submit">Publicar en Tienda</button>
+              <div class="msg" id="msg-producto"></div>
+            </form>
+          </div>
+          <div class="admin-card">
+            <h2>Catálogo Actual (T_Producto)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Categoría</th><th>Producto</th><th>Servicio</th><th>Medidas</th><th>Precio</th></tr>
+                </thead>
+                <tbody id="tbody-productos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STOCK MADERA -->
+      <section id="tab-stock" class="admin-section">
+        <div class="admin-card">
+          <h2>Stock de Madera en Taller (T_Material + T_Proveedor)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Material</th><th>Proveedor</th><th>Stock Actual</th><th>Mínimo</th><th>Estado</th><th>Movimiento</th></tr>
+              </thead>
+              <tbody id="tbody-materiales"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let usuarioActivo = null;
+    let productosCache = [];
+    let categoriaActiva = 'Todas';
+
+    const FOTOS_CATEGORIA = {
+      'Puertas': 'https://images.unsplash.com/photo-1506377295352-e3154d43ea9e?auto=format&fit=crop&w=700&q=80',
+      'Closets': 'https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=700&q=80',
+      'Mesas':   'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80',
+      'Sillas':  'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=80',
+      'Cocinas': 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80'
+    };
+    const FOTO_DEFAULT = 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=700&q=80';
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    async function api(url, options = {}) {
+      const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...options });
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error('El servidor no respondió JSON. Verifica que guardaste server.js, lo reiniciaste con "node server.js" y abriste http://localhost:3000');
+      }
+      if (!res.ok) throw new Error(data.error || 'Error en el servidor');
+      return data;
+    }
+
+    // CAMBIO DE VISTAS
+    function mostrarPublico() {
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('admin-view').style.display = 'none';
+      document.getElementById('public-view').style.display = 'block';
+      cargarTiendaPublica();
+    }
+    function mostrarLogin() {
+      if (usuarioActivo) {
+        document.getElementById('public-view').style.display = 'none';
+        document.getElementById('admin-view').style.display = 'block';
+        cargarTodoAdmin();
+        return;
+      }
+      document.getElementById('public-view').style.display = 'none';
+      document.getElementById('admin-view').style.display = 'none';
+      document.getElementById('login-view').style.display = 'flex';
+    }
+    function cerrarSesion() {
+      usuarioActivo = null;
+      mostrarPublico();
+    }
+
+    // ==================== PORTAL DEL CLIENTE ====================
+    async function cargarTiendaPublica() {
+      try {
+        const [prods, cats] = await Promise.all([api('/api/productos'), api('/api/categorias')]);
+        productosCache = prods;
+
+        const nombresCat = ['Todas', ...cats.map(c => c.nombre_cat)];
+        document.getElementById('cat-filters').innerHTML = nombresCat.map(nombre => `
+          <button class="chip ${nombre === categoriaActiva ? 'active' : ''}" onclick="filtrarCategoria('${esc(nombre)}')">${esc(nombre)}</button>
+        `).join('');
+
+        renderCatalogoPublico();
+
+        const sel = document.getElementById('pub-producto');
+        const previo = sel.value;
+        sel.innerHTML = prods.map(p =>
+          `<option value="${p.id_producto}">${esc(p.nombre)} — S/ ${Number(p.precio).toFixed(2)}</option>`
+        ).join('');
+        if (previo) sel.value = previo;
+        actualizarEstimadoPublico();
+      } catch (err) {
+        document.getElementById('public-catalog').innerHTML = `<p class="msg err">${esc(err.message)}</p>`;
+      }
+    }
+
+    function irACategoria(nombre) {
+      categoriaActiva = nombre;
+      cargarTiendaPublica();
+      document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filtrarCategoria(nombre) {
+      categoriaActiva = nombre;
+      cargarTiendaPublica();
+    }
+
+    function renderCatalogoPublico() {
+      const filtrados = categoriaActiva === 'Todas'
+        ? productosCache
+        : productosCache.filter(p => p.nombre_cat === categoriaActiva);
+
+      document.getElementById('public-catalog').innerHTML = filtrados.map(p => {
+        const foto = FOTOS_CATEGORIA[p.nombre_cat] || FOTO_DEFAULT;
+        return `
+          <div class="prod-card">
+            <div class="prod-photo" style="background-image:url('${foto}')">
+              <span class="prod-tag">${esc(p.nombre_cat)}</span>
+            </div>
+            <div class="prod-body">
+              <div>
+                <h3>${esc(p.nombre)}</h3>
+                <div class="prod-meta">
+                  Servicio: <b>${esc(p.tipo_servicio)}</b><br>
+                  Medidas base: ${esc(p.medidas || 'A medida')}
+                </div>
+              </div>
+              <div class="prod-footer">
+                <div class="prod-price">S/ ${Number(p.precio).toFixed(2)}</div>
+                <button class="btn btn-wood" style="padding:8px 14px; font-size:11px;" onclick="seleccionarParaCotizar(${p.id_producto})">Cotizar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function seleccionarParaCotizar(idProducto) {
+      document.getElementById('pub-producto').value = idProducto;
+      delete document.getElementById('pub-medidas').dataset.editado;
+      actualizarEstimadoPublico();
+      document.getElementById('sec-cotizar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function actualizarEstimadoPublico() {
+      const id = Number(document.getElementById('pub-producto').value);
+      const cant = Math.max(1, Number(document.getElementById('pub-cantidad').value) || 1);
+      const prod = productosCache.find(p => p.id_producto === id);
+      if (prod) {
+        if (!document.getElementById('pub-medidas').dataset.editado) {
+          document.getElementById('pub-medidas').value = prod.medidas || '';
+        }
+        document.getElementById('pub-total-preview').textContent = `S/ ${(Number(prod.precio) * cant).toFixed(2)}`;
+      }
+    }
+
+    document.getElementById('pub-producto').addEventListener('change', () => {
+      delete document.getElementById('pub-medidas').dataset.editado;
+      actualizarEstimadoPublico();
+    });
+    document.getElementById('pub-cantidad').addEventListener('input', actualizarEstimadoPublico);
+    document.getElementById('pub-medidas').addEventListener('input', (e) => { e.target.dataset.editado = '1'; });
+
+    document.getElementById('form-public-solicitud').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('pub-error');
+      const okBox = document.getElementById('pub-confirm');
+      errBox.textContent = '';
+      okBox.style.display = 'none';
+
+      try {
+        const resp = await api('/api/public/solicitud', {
+          method: 'POST',
+          body: JSON.stringify({
+            nombres: document.getElementById('pub-nombres').value,
+            dni: document.getElementById('pub-dni').value,
+            ruc: document.getElementById('pub-ruc').value,
+            celular: document.getElementById('pub-celular').value,
+            correo: document.getElementById('pub-correo').value,
+            direccion: document.getElementById('pub-direccion').value,
+            id_producto: Number(document.getElementById('pub-producto').value),
+            medidas: document.getElementById('pub-medidas').value,
+            cantidad: Number(document.getElementById('pub-cantidad').value)
+          })
+        });
+        okBox.innerHTML = `<b>¡Solicitud #${resp.id_cotizacion} guardada en el sistema!</b><br>Gracias, ${esc(resp.cliente)}. Recibimos tu cotización de <b>${esc(resp.producto)}</b> por un estimado de <b>S/ ${Number(resp.precio_est).toFixed(2)}</b>. Puedes consultar el avance abajo con tu DNI.`;
+        okBox.style.display = 'block';
+        e.target.reset();
+        delete document.getElementById('pub-medidas').dataset.editado;
+        actualizarEstimadoPublico();
+      } catch (err) {
+        errBox.textContent = err.message;
+      }
+    });
+
+    document.getElementById('form-seguimiento').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('seg-error');
+      const resBox = document.getElementById('seg-result');
+      err.textContent = '';
+      resBox.innerHTML = '';
+
+      try {
+        const dni = document.getElementById('seg-dni').value.trim();
+        const data = await api(`/api/public/seguimiento/${encodeURIComponent(dni)}`);
+        resBox.innerHTML = `
+          <p style="margin-bottom:12px; font-size:14px;">Cliente: <b style="color:var(--wood);">${esc(data.cliente.nombres)}</b></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Cotización</th><th>Mueble</th><th>Medidas</th><th>Cant.</th><th>Estimado</th><th>Estado</th><th>Entrega</th></tr>
+              </thead>
+              <tbody>
+                ${data.solicitudes.map(s => `
+                  <tr>
+                    <td>#${s.id_cotizacion}</td>
+                    <td>${esc(s.mueble)}</td>
+                    <td>${esc(s.medidas)}</td>
+                    <td>${s.cantidad}</td>
+                    <td>S/ ${Number(s.precio_est).toFixed(2)}</td>
+                    <td><span class="badge ${s.id_orden ? 'ok' : 'gold'}">${s.id_orden ? esc(s.estado_orden) : 'Pendiente de aprobación'}</span></td>
+                    <td>${esc(s.estado_entrega)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } catch (error) {
+        err.textContent = error.message;
+      }
+    });
+
+    // ==================== PANEL INTERNO (ADMIN) ====================
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('login-msg');
+      msg.textContent = '';
+      try {
+        usuarioActivo = await api('/api/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            usuario: document.getElementById('login-user').value.trim(),
+            contrasena: document.getElementById('login-pass').value.trim()
+          })
+        });
+        document.getElementById('login-view').style.display = 'none';
+        document.getElementById('admin-view').style.display = 'block';
+        document.getElementById('user-label').textContent = `${usuarioActivo.nombre} (${usuarioActivo.cargo})`;
+        cargarTodoAdmin();
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
+
+    function abrirTab(nombre, btn) {
+      document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`tab-${nombre}`).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    async function cargarTodoAdmin() {
+      await Promise.all([cargarCotizaciones(), cargarOrdenes(), cargarClientes(), cargarCatalogoAdmin(), cargarMateriales()]);
+    }
+
+    async function cargarCotizaciones() {
+      const rows = await api('/api/cotizaciones');
+      document.getElementById('tbody-cotizaciones').innerHTML = rows.map(ct => `
+        <tr>
+          <td>#${ct.id_cotizacion}</td>
+          <td>${esc(ct.cliente)}</td>
+          <td>${esc(ct.celular)}</td>
+          <td>${esc(ct.producto)}</td>
+          <td>${esc(ct.medidas)}</td>
+          <td>${ct.cantidad}</td>
+          <td>S/ ${Number(ct.precio_est).toFixed(2)}</td>
+          <td>
+            ${ct.id_orden
+              ? `<span class="badge ok">Orden #${ct.id_orden}</span>`
+              : `<button class="mini gold" onclick="aprobarCotizacion(${ct.id_cotizacion})">Aprobar y Crear Orden</button>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function aprobarCotizacion(id) {
+      try {
+        await api(`/api/cotizaciones/${id}/aprobar`, { method: 'POST' });
+        await Promise.all([cargarCotizaciones(), cargarOrdenes()]);
+      } catch (err) { alert(err.message); }
+    }
+
+    async function cargarOrdenes() {
+      const rows = await api('/api/ordenes');
+      const estados = ['Pendiente', 'Aprobada', 'En Fabricación', 'Lista', 'Entregada'];
+      document.getElementById('tbody-ordenes').innerHTML = rows.map(o => `
+        <tr>
+          <td>#${o.id_orden}</td>
+          <td>${esc(o.cliente)}</td>
+          <td>${esc(o.mueble)}</td>
+          <td>${esc(o.fecha)}</td>
+          <td>S/ ${Number(o.total).toFixed(2)}</td>
+          <td>${esc(o.comprobante)}</td>
+          <td>${esc(o.forma_pago)}</td>
+          <td>
+            <select onchange="cambiarEstado(${o.id_orden}, this.value)">
+              ${estados.map(st => `<option ${st === o.estado ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function cambiarEstado(id, estado) {
+      await api(`/api/ordenes/${id}/estado`, { method: 'PATCH', body: JSON.stringify({ estado }) });
+    }
+
+    async function cargarClientes() {
+      const rows = await api('/api/clientes');
+      document.getElementById('tbody-clientes').innerHTML = rows.map(c => `
+        <tr>
+          <td>${c.id_cliente}</td>
+          <td>${esc(c.nombres)}</td>
+          <td>${esc(c.dni)}</td>
+          <td>${esc(c.ruc || '-')}</td>
+          <td>${esc(c.celular)}</td>
+          <td>${esc(c.direccion)}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function cargarCatalogoAdmin() {
+      const [prods, cats] = await Promise.all([api('/api/productos'), api('/api/categorias')]);
+      document.getElementById('prod-cat').innerHTML = cats.map(c => `<option value="${c.id_categoria}">${esc(c.nombre_cat)}</option>`).join('');
+      document.getElementById('tbody-productos').innerHTML = prods.map(p => `
+        <tr>
+          <td><span class="badge gold">${esc(p.nombre_cat)}</span></td>
+          <td>${esc(p.nombre)}</td>
+          <td>${esc(p.tipo_servicio)}</td>
+          <td>${esc(p.medidas)}</td>
+          <td>S/ ${Number(p.precio).toFixed(2)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('form-producto').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('msg-producto');
+      msg.className = 'msg';
+      try {
+        await api('/api/productos', {
+          method: 'POST',
+          body: JSON.stringify({
+            id_categoria: Number(document.getElementById('prod-cat').value),
+            nombre: document.getElementById('prod-nombre').value.trim(),
+            tipo_servicio: document.getElementById('prod-servicio').value,
+            medidas: document.getElementById('prod-medidas').value.trim(),
+            precio: Number(document.getElementById('prod-precio').value)
+          })
+        });
+        e.target.reset();
+        msg.textContent = 'Producto publicado en la web.';
+        cargarCatalogoAdmin();
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = err.message;
+      }
+    });
+
+    async function cargarMateriales() {
+      const rows = await api('/api/materiales');
+      document.getElementById('tbody-materiales').innerHTML = rows.map(m => {
+        const bajo = Number(m.stock_actual) <= Number(m.stock_minimo);
+        return `
+          <tr>
+            <td>${esc(m.nombre_madera)}</td>
+            <td>${esc(m.proveedor)}</td>
+            <td><b>${Number(m.stock_actual).toFixed(2)}</b></td>
+            <td>${Number(m.stock_minimo).toFixed(2)}</td>
+            <td><span class="badge ${bajo ? 'warn' : 'ok'}">${bajo ? 'Stock Bajo' : 'Normal'}</span></td>
+            <td>
+              <button class="mini" onclick="moverStock(${m.id_material}, -1)">-1 Usar</button>
+              <button class="mini gold" onclick="moverStock(${m.id_material}, 5)">+5 Comprar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function moverStock(id, ajuste) {
+      await api(`/api/materiales/${id}/stock`, { method: 'PATCH', body: JSON.stringify({ ajuste }) });
+      cargarMateriales();
+    }
+
+    cargarTiendaPublica();
+  </script>
+</body>
+</html>
